@@ -1,5 +1,5 @@
 import { ArrowRight, ChevronLeft, ChevronRight, ShieldCheck, Truck, Tags } from "lucide-react";
-import heroWoman from "@/assets/hero-woman.jpg";
+import heroWoman from "@/assets/hero-woman.png.asset.json";
 
 const trust = [
   { Icon: ShieldCheck, title: "100% Original", sub: "Genuine Products" },
