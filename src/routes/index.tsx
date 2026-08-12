@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { Hero } from "@/components/site/Hero";
 import { CategoryCircles, UspBar, ShopByCategory } from "@/components/site/Sections";
+import { ProductsSection } from "@/components/site/Products";
+import { SiteFooter } from "@/components/site/SiteFooter";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -31,7 +33,9 @@ function Index() {
         <CategoryCircles />
         <UspBar />
         <ShopByCategory />
+        <ProductsSection />
       </main>
+      <SiteFooter />
     </div>
   );
 }
