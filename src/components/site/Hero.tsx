@@ -20,7 +20,7 @@ export function Hero() {
         />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,oklch(0.95_0.02_240/0.96)_0%,oklch(0.95_0.02_240/0.85)_28%,oklch(0.95_0.02_240/0.25)_48%,transparent_62%)]" />
 
-        <div className="relative grid gap-8 px-6 py-10 sm:px-10 lg:min-h-[430px] lg:grid-cols-[minmax(0,520px)_1fr] lg:items-center lg:px-16 lg:py-14">
+        <div className="relative grid gap-8 px-5 py-8 sm:px-8 lg:min-h-[380px] lg:grid-cols-[minmax(0,520px)_1fr] lg:items-center lg:px-14 lg:py-12">
           <div className="min-w-0">
             <span className="inline-flex items-center gap-2 rounded-full bg-card/85 px-3 py-1 text-[11px] font-medium text-brand shadow-soft">
               <span className="text-brand-light">✛</span> Your Health, Our Priority
