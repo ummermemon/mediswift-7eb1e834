@@ -1,3 +1,4 @@
+import logo from "@/assets/logo-horizontal.png.asset.json";
 import {
   ChevronDown,
   Gift,
@@ -17,6 +18,7 @@ import {
   User,
 } from "lucide-react";
 
+
 const navCategories = [
   { label: "Medicines", Icon: Pill },
   { label: "Healthcare Devices", Icon: Stethoscope },
@@ -30,25 +32,18 @@ const navCategories = [
 
 function Logo() {
   return (
-    <div className="flex shrink-0 items-center gap-2.5">
-      <div className="relative grid h-11 w-11 shrink-0 place-items-center rounded-[14px] gradient-brand shadow-pill">
-        <span className="text-2xl font-bold leading-none text-brand-foreground">+</span>
-        <span className="absolute -bottom-0.5 -right-0.5 grid h-4 w-4 place-items-center rounded-full bg-brand-light ring-2 ring-card">
-          <Pill className="h-2.5 w-2.5 text-brand-foreground" />
-        </span>
-      </div>
-      <div className="leading-none">
-        <p className="text-[26px] font-extrabold tracking-tight text-brand-dark">
-          Medi<span className="italic text-brand-light">Swift</span>
-          <span className="ml-1 inline-block align-middle text-brand-light">≈</span>
-        </p>
-        <p className="mt-0.5 text-[9px] font-medium tracking-wide text-ink-soft">
-          Where Healthcare Meets Technology.
-        </p>
-      </div>
-    </div>
+    <a href="/" className="flex shrink-0 items-center">
+      <img
+        src={logo.url}
+        alt="MediSwift — Where Healthcare Meets Technology"
+        className="h-11 w-auto max-w-[200px] object-contain sm:h-12"
+        width={240}
+        height={120}
+      />
+    </a>
   );
 }
+
 
 export function SiteHeader() {
   return (
