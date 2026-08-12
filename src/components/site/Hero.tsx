@@ -9,8 +9,8 @@ const trust = [
 
 export function Hero() {
   return (
-    <section className="mx-auto max-w-[1536px] px-4 lg:px-9">
-      <div className="relative overflow-hidden rounded-2xl gradient-hero shadow-card">
+    <section className="mx-auto max-w-[1536px] px-4 lg:px-8">
+      <div className="relative overflow-hidden rounded-xl gradient-hero shadow-card">
         <img
           src={heroWoman.url}
           alt="Woman holding a phone with the MediSwift app open"
