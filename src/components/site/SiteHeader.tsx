@@ -36,9 +36,9 @@ function Logo() {
       <img
         src={logo.url}
         alt="MediSwift — Where Healthcare Meets Technology"
-        className="h-10 w-auto max-w-[200px] object-contain sm:h-11 lg:h-12"
-        width={200}
-        height={80}
+        className="h-14 w-auto max-w-[260px] object-contain sm:h-16 lg:h-20"
+        width={320}
+        height={120}
       />
     </a>
   );
