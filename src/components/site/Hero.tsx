@@ -1,5 +1,5 @@
 import { ArrowRight, ChevronLeft, ChevronRight, ShieldCheck, Truck, Tags } from "lucide-react";
-import heroWoman from "@/assets/hero-woman.jpg";
+import heroWoman from "@/assets/hero-woman.png.asset.json";
 
 const trust = [
   { Icon: ShieldCheck, title: "100% Original", sub: "Genuine Products" },
@@ -12,7 +12,7 @@ export function Hero() {
     <section className="mx-auto max-w-[1536px] px-4 lg:px-9">
       <div className="relative overflow-hidden rounded-2xl gradient-hero shadow-card">
         <img
-          src={heroWoman}
+          src={heroWoman.url}
           alt="Woman holding a phone with the MediSwift app open"
           width={1600}
           height={848}
