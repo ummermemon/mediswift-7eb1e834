@@ -98,7 +98,7 @@ export function UspBar() {
 
 export function ShopByCategory() {
   return (
-    <section className="mx-auto mt-4 max-w-[1536px] px-4 pb-10 lg:px-8">
+    <section className="mx-auto mt-4 max-w-[1536px] px-4 lg:px-8">
       <div className="rounded-xl bg-card px-4 py-5 shadow-card sm:px-6">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 sm:flex sm:justify-between">
           <div className="min-w-0">
