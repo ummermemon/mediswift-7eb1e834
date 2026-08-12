@@ -15,8 +15,11 @@ import {
   Heart,
   Leaf,
   Accessibility,
+  Timer,
+  Search,
   User,
 } from "lucide-react";
+
 
 
 const navCategories = [
@@ -52,12 +55,19 @@ export function SiteHeader() {
         <Logo />
 
         {/* Delivery / pincode */}
-        <div className="order-3 flex w-full min-w-0 flex-wrap items-center gap-2 rounded-lg border border-border bg-card px-2.5 py-2 shadow-soft sm:gap-4 lg:order-none lg:w-auto lg:flex-1 lg:max-w-[460px]">
+        <div className="order-3 flex w-full min-w-0 flex-wrap items-center gap-2 rounded-lg border border-border bg-card px-2.5 py-2 shadow-soft sm:gap-4 lg:order-none lg:w-auto lg:flex-1 lg:max-w-[520px]">
           <div className="flex min-w-0 items-center gap-1.5 border-border pr-3 sm:border-r">
             <MapPin className="h-4 w-4 shrink-0 text-brand" />
             <div className="min-w-0 leading-tight">
-              <p className="truncate text-[12px] font-medium text-ink">Makarba, Ahmedabad</p>
               <p className="text-[11px] text-ink-soft">Deliver to</p>
+              <p className="truncate text-[12px] font-medium text-ink">Thaltej, Ahmedabad</p>
+            </div>
+          </div>
+          <div className="flex min-w-0 items-center gap-1.5 border-border pr-3 sm:border-r">
+            <Timer className="h-4 w-4 shrink-0 text-chart-2" />
+            <div className="min-w-0 leading-tight">
+              <p className="text-[11px] text-ink-soft">Delivery in</p>
+              <p className="truncate text-[12px] font-semibold text-chart-2">22 minutes</p>
             </div>
           </div>
           <div className="min-w-0 flex-1">
@@ -76,6 +86,7 @@ export function SiteHeader() {
             </div>
           </div>
         </div>
+
 
         {/* Utility links */}
         <nav className="ml-auto flex items-center gap-4 text-[12px] font-medium text-ink lg:gap-6">
