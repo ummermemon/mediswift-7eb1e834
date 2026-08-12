@@ -51,26 +51,26 @@ const shopCards = [
 
 export function CategoryCircles() {
   return (
-    <section className="mx-auto mt-5 max-w-[1536px] px-4 lg:px-9">
-      <div className="rounded-2xl bg-card px-4 py-6 shadow-card sm:px-8">
-        <div className="grid grid-cols-3 gap-y-6 sm:grid-cols-5 lg:grid-cols-9">
+    <section className="mx-auto mt-4 max-w-[1536px] px-4 lg:px-8">
+      <div className="rounded-xl bg-card px-4 py-4 shadow-card sm:px-6">
+        <div className="grid grid-cols-3 gap-y-4 sm:grid-cols-5 lg:grid-cols-9">
           {circles.map(({ label, Icon, tint, color }) => (
-            <a key={label} href="#" className="group flex flex-col items-center gap-3 px-1">
+            <a key={label} href="#" className="group flex flex-col items-center gap-2 px-1">
               <span
-                className={`grid h-14 w-14 place-items-center rounded-full ${tint} transition-transform group-hover:-translate-y-1`}
+                className={`grid h-11 w-11 place-items-center rounded-full ${tint} transition-transform group-hover:-translate-y-1`}
               >
-                <Icon className={`h-6 w-6 ${color}`} />
+                <Icon className={`h-5 w-5 ${color}`} />
               </span>
-              <span className="text-center text-[12.5px] font-medium leading-tight text-ink">
+              <span className="text-center text-[11px] font-medium leading-tight text-ink">
                 {label}
               </span>
             </a>
           ))}
-          <a href="#" className="group flex flex-col items-center gap-3 px-1">
-            <span className="grid h-14 w-14 place-items-center rounded-full gradient-brand shadow-pill transition-transform group-hover:-translate-y-1">
-              <Grid2x2 className="h-6 w-6 text-brand-foreground" />
+          <a href="#" className="group flex flex-col items-center gap-2 px-1">
+            <span className="grid h-11 w-11 place-items-center rounded-full gradient-brand shadow-pill transition-transform group-hover:-translate-y-1">
+              <Grid2x2 className="h-5 w-5 text-brand-foreground" />
             </span>
-            <span className="text-center text-[12.5px] font-semibold text-brand">View All</span>
+            <span className="text-center text-[11px] font-semibold text-brand">View All</span>
           </a>
         </div>
       </div>
@@ -80,14 +80,14 @@ export function CategoryCircles() {
 
 export function UspBar() {
   return (
-    <section className="mx-auto mt-5 max-w-[1536px] px-4 lg:px-9">
-      <div className="grid gap-y-6 rounded-2xl bg-card px-4 py-6 shadow-card sm:grid-cols-2 sm:px-8 lg:grid-cols-5 lg:divide-x lg:divide-border">
+    <section className="mx-auto mt-4 max-w-[1536px] px-4 lg:px-8">
+      <div className="grid gap-y-4 rounded-xl bg-card px-4 py-4 shadow-card sm:grid-cols-2 sm:px-6 lg:grid-cols-5 lg:divide-x lg:divide-border">
         {usps.map(({ Icon, title, sub }) => (
-          <div key={title} className="flex items-center justify-center gap-3 px-4">
-            <Icon className="h-7 w-7 shrink-0 text-brand" strokeWidth={1.6} />
+          <div key={title} className="flex items-center justify-center gap-2.5 px-3">
+            <Icon className="h-6 w-6 shrink-0 text-brand" strokeWidth={1.6} />
             <div className="min-w-0 leading-tight">
-              <p className="truncate text-[13.5px] font-semibold text-ink">{title}</p>
-              <p className="truncate text-[12px] text-ink-soft">{sub}</p>
+              <p className="truncate text-[12px] font-medium text-ink">{title}</p>
+              <p className="truncate text-[11px] text-ink-soft">{sub}</p>
             </div>
           </div>
         ))}
@@ -98,36 +98,36 @@ export function UspBar() {
 
 export function ShopByCategory() {
   return (
-    <section className="mx-auto mt-5 max-w-[1536px] px-4 pb-14 lg:px-9">
-      <div className="rounded-2xl bg-card px-4 py-7 shadow-card sm:px-8">
+    <section className="mx-auto mt-4 max-w-[1536px] px-4 pb-10 lg:px-8">
+      <div className="rounded-xl bg-card px-4 py-5 shadow-card sm:px-6">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 sm:flex sm:justify-between">
           <div className="min-w-0">
-            <h2 className="text-[24px] font-extrabold tracking-tight text-ink">
+            <h2 className="text-[20px] font-semibold tracking-tight text-ink">
               Shop By Category
             </h2>
-            <p className="mt-1 text-[13.5px] text-ink-soft">
+            <p className="mt-0.5 text-[12px] text-ink-soft">
               Explore our wide range of healthcare products
             </p>
           </div>
-          <button className="inline-flex shrink-0 items-center gap-2 rounded-xl gradient-brand px-5 py-3 text-[13.5px] font-semibold text-brand-foreground shadow-pill">
-            View All Categories <ArrowRight className="h-4 w-4" />
+          <button className="inline-flex shrink-0 items-center gap-1.5 rounded-lg gradient-brand px-4 py-2 text-[12px] font-medium text-brand-foreground shadow-pill">
+            View All Categories <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>
 
-        <div className="relative mt-6">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="relative mt-4">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {shopCards.map(({ title, sub, img }) => (
               <article
                 key={title}
-                className="group relative flex min-h-[130px] items-stretch overflow-hidden rounded-xl border border-border bg-brand-soft/60 p-4 transition-shadow hover:shadow-card"
+                className="group relative flex min-h-[110px] items-stretch overflow-hidden rounded-lg border border-border bg-brand-soft/60 p-3 transition-shadow hover:shadow-card"
               >
                 <div className="relative z-10 flex min-w-0 flex-1 flex-col">
-                  <h3 className="text-[14px] font-bold leading-tight text-ink">{title}</h3>
-                  <p className="mt-2 max-w-[110px] text-[11.5px] leading-snug text-ink-soft">
+                  <h3 className="text-[13px] font-semibold leading-tight text-ink">{title}</h3>
+                  <p className="mt-1 max-w-[100px] text-[11px] leading-snug text-ink-soft">
                     {sub}
                   </p>
-                  <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[11.5px] font-semibold text-brand">
-                    Shop Now <ArrowRight className="h-3.5 w-3.5" />
+                  <span className="mt-auto inline-flex items-center gap-1 pt-3 text-[11px] font-medium text-brand">
+                    Shop Now <ArrowRight className="h-3 w-3" />
                   </span>
                 </div>
                 <img
@@ -136,16 +136,16 @@ export function ShopByCategory() {
                   width={600}
                   height={600}
                   loading="lazy"
-                  className="pointer-events-none absolute bottom-0 right-0 h-[120px] w-[120px] object-contain transition-transform group-hover:scale-105"
+                  className="pointer-events-none absolute bottom-0 right-0 h-[100px] w-[100px] object-contain transition-transform group-hover:scale-105"
                 />
               </article>
             ))}
           </div>
           <button
             aria-label="Next categories"
-            className="absolute -right-3 top-1/2 hidden h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-card text-ink shadow-card lg:grid"
+            className="absolute -right-3 top-1/2 hidden h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-card text-ink shadow-card lg:grid"
           >
-            <ChevronRight className="h-5 w-5" />
+            <ChevronRight className="h-4 w-4" />
           </button>
         </div>
       </div>
