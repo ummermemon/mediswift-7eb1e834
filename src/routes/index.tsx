@@ -33,7 +33,9 @@ function Index() {
         <CategoryCircles />
         <UspBar />
         <ShopByCategory />
+        <ProductsSection />
       </main>
+      <SiteFooter />
     </div>
   );
 }
