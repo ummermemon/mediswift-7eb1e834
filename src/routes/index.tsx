@@ -31,8 +31,10 @@ function Index() {
     <div className="min-h-screen bg-page">
       <SiteHeader />
       <main className="pt-1">
+        <SearchSection />
         <Hero />
         <CategoryCircles />
+        <ActivePharmacies />
         <UspBar />
         <ShopByCategory />
         <ProductsSection />
