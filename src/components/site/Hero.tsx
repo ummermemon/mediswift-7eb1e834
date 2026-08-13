@@ -1,4 +1,4 @@
-import { ArrowRight, ChevronLeft, ChevronRight, ShieldCheck, Truck, Tags } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, ShieldCheck, Truck, Tags, Zap } from "lucide-react";
 import heroWoman from "@/assets/hero-woman.png.asset.json";
 
 const trust = [
@@ -19,6 +19,18 @@ export function Hero() {
           className="pointer-events-none absolute inset-y-0 right-0 h-full w-full object-cover object-[70%_center] opacity-95 lg:w-[72%]"
         />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,oklch(0.95_0.02_240/0.96)_0%,oklch(0.95_0.02_240/0.85)_28%,oklch(0.95_0.02_240/0.25)_48%,transparent_62%)]" />
+
+        {/* Prominent delivery promise */}
+        <div className="pointer-events-none absolute right-3 top-3 z-20 flex flex-col items-center rounded-xl bg-card/95 px-4 py-3 shadow-card backdrop-blur-sm sm:right-5 sm:top-5 sm:px-5 sm:py-4 lg:right-8 lg:top-6">
+          <div className="flex items-center gap-1 text-[10px] font-semibold text-chart-2 sm:text-[11px]">
+            <Zap className="h-3 w-3 sm:h-3.5 sm:w-3.5" /> Express Delivery
+          </div>
+          <div className="mt-1 flex items-baseline gap-1 font-bold leading-none tracking-tight text-brand">
+            <span className="text-[32px] sm:text-[40px] lg:text-[48px]">22</span>
+            <span className="text-[12px] sm:text-[14px]">min</span>
+          </div>
+          <div className="mt-0.5 text-[10px] text-ink-soft sm:text-[11px]">To your doorstep</div>
+        </div>
 
         <div className="relative grid gap-8 px-5 py-8 sm:px-8 lg:min-h-[380px] lg:grid-cols-[minmax(0,520px)_1fr] lg:items-center lg:px-14 lg:py-12">
           <div className="min-w-0">
