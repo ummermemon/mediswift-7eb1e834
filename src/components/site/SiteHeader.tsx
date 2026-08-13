@@ -15,7 +15,6 @@ import {
   Heart,
   Leaf,
   Accessibility,
-  Timer,
   Search,
   User,
 } from "lucide-react";
