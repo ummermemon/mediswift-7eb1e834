@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { SearchSection } from "@/components/site/SearchSection";
 import { Hero } from "@/components/site/Hero";
 import { CategoryCircles, UspBar, ShopByCategory } from "@/components/site/Sections";
+import { ActivePharmacies } from "@/components/site/Pharmacies";
 import { ProductsSection } from "@/components/site/Products";
 import { SiteFooter } from "@/components/site/SiteFooter";
 
