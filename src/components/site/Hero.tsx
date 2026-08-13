@@ -1,4 +1,4 @@
-import { ArrowRight, ChevronLeft, ChevronRight, ShieldCheck, Truck, Tags } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Clock, ShieldCheck, Truck, Tags, Zap } from "lucide-react";
 import heroWoman from "@/assets/hero-woman.png.asset.json";
 
 const trust = [

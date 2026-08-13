@@ -34,7 +34,7 @@ export function SearchSection() {
               <Search className="h-3.5 w-3.5" /> Search
             </button>
             <button className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3.5 py-2.5 text-[12px] font-medium text-brand">
-              <Upload className="h-3.5 w-3.5" /> Upload Rx
+              <Upload className="h-3.5 w-3.5" /> Upload Prescription
             </button>
           </div>
         </div>
