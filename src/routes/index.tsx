@@ -6,6 +6,7 @@ import { CategoryCircles, UspBar, ShopByCategory } from "@/components/site/Secti
 import { ActivePharmacies } from "@/components/site/Pharmacies";
 import { ProductsSection } from "@/components/site/Products";
 import { SiteFooter } from "@/components/site/SiteFooter";
+import { CartProvider } from "@/components/site/CartProvider";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -28,6 +29,7 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
+    <CartProvider>
     <div className="min-h-screen bg-page">
       <SiteHeader />
       <main className="pt-1">
@@ -41,5 +43,6 @@ function Index() {
       </main>
       <SiteFooter />
     </div>
+    </CartProvider>
   );
 }
