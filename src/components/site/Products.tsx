@@ -6,7 +6,7 @@ import catPersonal from "@/assets/cat-personal.jpg";
 import catDevices from "@/assets/cat-devices.jpg";
 import catMedicines from "@/assets/cat-medicines.jpg";
 import catElderly from "@/assets/cat-elderly.jpg";
-import { useCart } from "./CartProvider";
+import { useCart } from "@/components/site/CartProvider";
 
 const products = [
   {

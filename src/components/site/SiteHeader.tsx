@@ -1,5 +1,5 @@
 import logo from "@/assets/logo-horizontal.png.asset.json";
-import { useCart } from "./CartProvider";
+import { useCart } from "@/components/site/CartProvider";
 import {
   Gift,
   Stethoscope as ConsultIcon,
