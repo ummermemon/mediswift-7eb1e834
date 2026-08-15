@@ -1,10 +1,10 @@
 import * as React from "react";
 import { ArrowRight, ChevronLeft, ChevronRight, ShieldCheck, Truck, Tags } from "lucide-react";
 import heroWoman from "@/assets/hero-woman.png.asset.json";
-import catWellness from "@/assets/cat-wellness.jpg";
-import catDevices from "@/assets/cat-devices.jpg";
-import catMedicines from "@/assets/cat-medicines.jpg";
-import catPersonal from "@/assets/cat-personal.jpg";
+import heroWellness from "@/assets/hero-wellness.png.asset.json";
+import heroDevices from "@/assets/hero-devices.png.asset.json";
+import heroMedicines from "@/assets/hero-medicines.png.asset.json";
+import heroPersonal from "@/assets/hero-personal.png.asset.json";
 
 const trust = [
   { Icon: ShieldCheck, title: "100% Original", sub: "Genuine Products" },
@@ -18,6 +18,7 @@ const slides = [
     accent: "Swift",
     sub: "All your healthcare needs, delivered to your doorstep in minutes.",
     img: heroWoman.url,
+    pos: "object-[70%_center]",
     alt: "Woman holding a phone with the MediSwift app open",
     offerTop: "Flat",
     offerBig: "20%",
@@ -28,8 +29,9 @@ const slides = [
     title: "Wellness,",
     accent: "Daily",
     sub: "Vitamins, supplements and immunity essentials curated by pharmacists.",
-    img: catWellness,
-    alt: "Wellness and vitamin products",
+    img: heroWellness.url,
+    pos: "object-[62%_center]",
+    alt: "Woman with vitamins and supplements at home",
     offerTop: "Up to",
     offerBig: "30%",
     offerFor: "on wellness range",
@@ -39,8 +41,9 @@ const slides = [
     title: "Devices,",
     accent: "Precise",
     sub: "BP monitors, glucometers and thermometers from trusted brands.",
-    img: catDevices,
-    alt: "Healthcare devices",
+    img: heroDevices.url,
+    pos: "object-[68%_center]",
+    alt: "Man with a BP monitor, thermometer and glucometer",
     offerTop: "Flat",
     offerBig: "25%",
     offerFor: "on health devices",
@@ -50,8 +53,9 @@ const slides = [
     title: "Medicines,",
     accent: "Fast",
     sub: "Upload your prescription and get medicines delivered in 30 minutes.",
-    img: catMedicines,
-    alt: "Medicine strips and bottles",
+    img: heroMedicines.url,
+    pos: "object-[62%_center]",
+    alt: "MediSwift delivery partner handing a parcel to a customer",
     offerTop: "Extra",
     offerBig: "15%",
     offerFor: "on prescriptions",
@@ -61,8 +65,9 @@ const slides = [
     title: "Personal Care,",
     accent: "Gentle",
     sub: "Skin, hair and hygiene essentials for the whole family.",
-    img: catPersonal,
-    alt: "Personal care products",
+    img: heroPersonal.url,
+    pos: "object-[60%_center]",
+    alt: "Family with personal care products at home",
     offerTop: "Flat",
     offerBig: "18%",
     offerFor: "on personal care",
@@ -82,8 +87,6 @@ export function Hero() {
     return () => window.clearInterval(id);
   }, [paused]);
 
-  const slide = slides[index]!;
-
   return (
     <section className="mx-auto max-w-[1536px] px-4 lg:px-8">
       <div
@@ -91,66 +94,74 @@ export function Hero() {
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
-        <img
-          key={slide.img}
-          src={slide.img}
-          alt={slide.alt}
-          width={1600}
-          height={848}
-          className="pointer-events-none absolute inset-y-0 right-0 h-full w-full object-cover object-[70%_center] opacity-95 lg:w-[72%]"
-        />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,oklch(0.95_0.02_240/0.96)_0%,oklch(0.95_0.02_240/0.85)_28%,oklch(0.95_0.02_240/0.25)_48%,transparent_62%)]" />
+        <div
+          className="flex transition-transform duration-700 ease-[cubic-bezier(0.4,0,0.2,1)]"
+          style={{ transform: `translateX(-${index * 100}%)` }}
+        >
+          {slides.map((slide) => (
+            <div key={slide.code} className="relative w-full shrink-0 gradient-hero">
+              <img
+                src={slide.img}
+                alt={slide.alt}
+                width={1600}
+                height={848}
+                className={`pointer-events-none absolute inset-y-0 right-0 h-full w-full object-cover opacity-95 lg:w-[72%] ${slide.pos}`}
+              />
+              <div className="absolute inset-0 bg-[linear-gradient(90deg,oklch(0.95_0.02_240/0.96)_0%,oklch(0.95_0.02_240/0.85)_28%,oklch(0.95_0.02_240/0.25)_48%,transparent_62%)]" />
 
-        <div className="relative grid gap-8 px-5 py-8 sm:px-8 lg:min-h-[380px] lg:grid-cols-[minmax(0,520px)_1fr] lg:items-center lg:px-14 lg:py-12">
-          <div className="min-w-0">
-            <span className="inline-flex items-center gap-2 rounded-full bg-card/85 px-3 py-1 text-[11px] font-medium text-brand shadow-soft">
-              <span className="text-brand-light">✛</span> Your Health, Our Priority
-            </span>
-            <h1 className="mt-4 text-[30px] font-semibold leading-[1.1] tracking-tight text-ink sm:text-[40px]">
-              {slide.title}
-              <br />
-              Now{" "}
-              <span className="italic text-brand-light">
-                {slide.accent}
-                <span className="ml-1 not-italic">≈</span>
-              </span>
-            </h1>
-            <p className="mt-3 max-w-[300px] text-[14px] leading-relaxed text-ink-soft">
-              {slide.sub}
-            </p>
-            <button className="mt-6 inline-flex items-center gap-2 rounded-lg gradient-brand px-5 py-2.5 text-[14px] font-medium text-brand-foreground shadow-pill transition-transform hover:-translate-y-0.5">
-              Order Now <ArrowRight className="h-4 w-4" />
-            </button>
-
-            <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-3">
-              {trust.map(({ Icon, title, sub }) => (
-                <li key={title} className="flex items-center gap-2">
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-card/85 shadow-soft">
-                    <Icon className="h-4 w-4 text-brand" />
+              <div className="relative grid gap-8 px-5 py-8 sm:px-8 lg:min-h-[380px] lg:grid-cols-[minmax(0,520px)_1fr] lg:items-center lg:px-14 lg:py-12">
+                <div className="min-w-0">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-card/85 px-3 py-1 text-[11px] font-medium text-brand shadow-soft">
+                    <span className="text-brand-light">✛</span> Your Health, Our Priority
                   </span>
-                  <span className="leading-tight">
-                    <span className="block text-[11px] font-semibold text-ink">{title}</span>
-                    <span className="block text-[10px] text-ink-soft">{sub}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
+                  <h1 className="mt-4 text-[30px] font-semibold leading-[1.1] tracking-tight text-ink sm:text-[40px]">
+                    {slide.title}
+                    <br />
+                    Now{" "}
+                    <span className="italic text-brand-light">
+                      {slide.accent}
+                      <span className="ml-1 not-italic">≈</span>
+                    </span>
+                  </h1>
+                  <p className="mt-3 max-w-[300px] text-[14px] leading-relaxed text-ink-soft">
+                    {slide.sub}
+                  </p>
+                  <button className="mt-6 inline-flex items-center gap-2 rounded-lg gradient-brand px-5 py-2.5 text-[14px] font-medium text-brand-foreground shadow-pill transition-transform hover:-translate-y-0.5">
+                    Order Now <ArrowRight className="h-4 w-4" />
+                  </button>
 
-          {/* Offer card */}
-          <div className="lg:justify-self-end">
-            <div className="w-[160px] rounded-lg bg-card/90 p-4 shadow-card backdrop-blur-sm">
-              <p className="text-[12px] font-medium text-ink">{slide.offerTop}</p>
-              <p className="mt-1 text-[22px] font-semibold leading-none text-brand-light">
-                {slide.offerBig} <span className="text-[13px] font-medium text-ink">OFF</span>
-              </p>
-              <p className="mt-2 text-[12px] text-ink-soft">{slide.offerFor}</p>
-              <p className="mt-3 text-[11px] text-ink-soft">Use Code</p>
-              <p className="mt-1 rounded-md border border-border bg-card px-3 py-1.5 text-center text-[12px] font-semibold text-ink">
-                {slide.code}
-              </p>
+                  <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-3">
+                    {trust.map(({ Icon, title, sub }) => (
+                      <li key={title} className="flex items-center gap-2">
+                        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-card/85 shadow-soft">
+                          <Icon className="h-4 w-4 text-brand" />
+                        </span>
+                        <span className="leading-tight">
+                          <span className="block text-[11px] font-semibold text-ink">{title}</span>
+                          <span className="block text-[10px] text-ink-soft">{sub}</span>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Offer card */}
+                <div className="lg:justify-self-end">
+                  <div className="w-[160px] rounded-lg bg-card/90 p-4 shadow-card backdrop-blur-sm">
+                    <p className="text-[12px] font-medium text-ink">{slide.offerTop}</p>
+                    <p className="mt-1 text-[22px] font-semibold leading-none text-brand-light">
+                      {slide.offerBig} <span className="text-[13px] font-medium text-ink">OFF</span>
+                    </p>
+                    <p className="mt-2 text-[12px] text-ink-soft">{slide.offerFor}</p>
+                    <p className="mt-3 text-[11px] text-ink-soft">Use Code</p>
+                    <p className="mt-1 rounded-md border border-border bg-card px-3 py-1.5 text-center text-[12px] font-semibold text-ink">
+                      {slide.code}
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
-          </div>
+          ))}
         </div>
 
         <button
