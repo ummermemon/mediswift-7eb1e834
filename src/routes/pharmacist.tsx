@@ -158,7 +158,6 @@ function PharmacistDashboard() {
 
           {tab === "overview" && <Overview onNavigate={setTab} />}
           {tab === "inventory" && <Inventory />}
-          {tab === "prescriptions" && <Prescriptions />}
           {tab === "orders" && <Orders />}
           {tab === "pharmacy" && <PharmacyDetails />}
         </main>
