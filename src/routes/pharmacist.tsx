@@ -62,20 +62,14 @@ const initialInventory = [
   { name: "Shelcal 500 Tablet", brand: "Torrent", batch: "SC9021", stock: 7, price: 148, expiry: "Feb 2027", rx: false },
 ];
 
-const initialPrescriptions = [
-  { id: "RX-4821", patient: "Rhea Shah", doctor: "Dr. A. Mehta", items: 4, uploaded: "8 min ago", note: "Antibiotic course, 5 days", status: "pending" as const },
-  { id: "RX-4820", patient: "Kunal Patel", doctor: "Dr. S. Rao", items: 2, uploaded: "21 min ago", note: "Refill — BP medication", status: "pending" as const },
-  { id: "RX-4817", patient: "Meera Joshi", doctor: "Dr. N. Desai", items: 6, uploaded: "1 hr ago", note: "Diabetes management kit", status: "approved" as const },
-  { id: "RX-4812", patient: "Aditya Nair", doctor: "Dr. P. Iyer", items: 1, uploaded: "2 hr ago", note: "Illegible dosage on page 2", status: "rejected" as const },
-];
-
 const orderStages = ["Placed", "Packed", "Out for delivery", "Delivered"] as const;
 
 const initialOrders = [
-  { id: "MS-90341", customer: "Rhea Shah", area: "Thaltej", items: 4, amount: 612, stage: 0, eta: "22 min" },
-  { id: "MS-90338", customer: "Kunal Patel", area: "Bodakdev", items: 2, amount: 348, stage: 1, eta: "18 min" },
-  { id: "MS-90335", customer: "Meera Joshi", area: "Vastrapur", items: 6, amount: 1240, stage: 2, eta: "9 min" },
-  { id: "MS-90329", customer: "Aditya Nair", area: "Makarba", items: 1, amount: 165, stage: 3, eta: "Delivered" },
+  { id: "MS-90341", customer: "Rhea Shah", area: "Thaltej", items: 4, amount: 612, stage: 0, eta: "22 min", status: "pending" as const },
+  { id: "MS-90338", customer: "Kunal Patel", area: "Bodakdev", items: 2, amount: 348, stage: 0, eta: "18 min", status: "pending" as const },
+  { id: "MS-90335", customer: "Meera Joshi", area: "Vastrapur", items: 6, amount: 1240, stage: 2, eta: "9 min", status: "approved" as const },
+  { id: "MS-90329", customer: "Aditya Nair", area: "Makarba", items: 1, amount: 165, stage: 3, eta: "Delivered", status: "approved" as const },
+  { id: "MS-90324", customer: "Priya Verma", area: "Satellite", items: 3, amount: 520, stage: 0, eta: "—", status: "rejected" as const },
 ];
 
 function PharmacistDashboard() {
