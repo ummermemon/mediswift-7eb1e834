@@ -10,7 +10,6 @@ import {
   Building2,
   CheckCircle2,
   Clock,
-  FileText,
   IndianRupee,
   LayoutDashboard,
   Package,
@@ -44,12 +43,11 @@ export const Route = createFileRoute("/pharmacist")({
   }),
 });
 
-type TabKey = "overview" | "inventory" | "prescriptions" | "orders" | "pharmacy";
+type TabKey = "overview" | "inventory" | "orders" | "pharmacy";
 
 const tabs: { key: TabKey; label: string; Icon: typeof Boxes }[] = [
   { key: "overview", label: "Overview", Icon: LayoutDashboard },
   { key: "inventory", label: "Medicine Inventory", Icon: Boxes },
-  { key: "prescriptions", label: "Prescriptions", Icon: FileText },
   { key: "orders", label: "Orders", Icon: ShoppingBag },
   { key: "pharmacy", label: "Pharmacy Details", Icon: Building2 },
 ];
@@ -63,20 +61,14 @@ const initialInventory = [
   { name: "Shelcal 500 Tablet", brand: "Torrent", batch: "SC9021", stock: 7, price: 148, expiry: "Feb 2027", rx: false },
 ];
 
-const initialPrescriptions = [
-  { id: "RX-4821", patient: "Rhea Shah", doctor: "Dr. A. Mehta", items: 4, uploaded: "8 min ago", note: "Antibiotic course, 5 days", status: "pending" as const },
-  { id: "RX-4820", patient: "Kunal Patel", doctor: "Dr. S. Rao", items: 2, uploaded: "21 min ago", note: "Refill — BP medication", status: "pending" as const },
-  { id: "RX-4817", patient: "Meera Joshi", doctor: "Dr. N. Desai", items: 6, uploaded: "1 hr ago", note: "Diabetes management kit", status: "approved" as const },
-  { id: "RX-4812", patient: "Aditya Nair", doctor: "Dr. P. Iyer", items: 1, uploaded: "2 hr ago", note: "Illegible dosage on page 2", status: "rejected" as const },
-];
-
 const orderStages = ["Placed", "Packed", "Out for delivery", "Delivered"] as const;
 
 const initialOrders = [
-  { id: "MS-90341", customer: "Rhea Shah", area: "Thaltej", items: 4, amount: 612, stage: 0, eta: "22 min" },
-  { id: "MS-90338", customer: "Kunal Patel", area: "Bodakdev", items: 2, amount: 348, stage: 1, eta: "18 min" },
-  { id: "MS-90335", customer: "Meera Joshi", area: "Vastrapur", items: 6, amount: 1240, stage: 2, eta: "9 min" },
-  { id: "MS-90329", customer: "Aditya Nair", area: "Makarba", items: 1, amount: 165, stage: 3, eta: "Delivered" },
+  { id: "MS-90341", customer: "Rhea Shah", area: "Thaltej", items: 4, amount: 612, stage: 0, eta: "22 min", status: "pending" as const },
+  { id: "MS-90338", customer: "Kunal Patel", area: "Bodakdev", items: 2, amount: 348, stage: 0, eta: "18 min", status: "pending" as const },
+  { id: "MS-90335", customer: "Meera Joshi", area: "Vastrapur", items: 6, amount: 1240, stage: 2, eta: "9 min", status: "approved" as const },
+  { id: "MS-90329", customer: "Aditya Nair", area: "Makarba", items: 1, amount: 165, stage: 3, eta: "Delivered", status: "approved" as const },
+  { id: "MS-90324", customer: "Priya Verma", area: "Satellite", items: 3, amount: 520, stage: 0, eta: "—", status: "rejected" as const },
 ];
 
 function PharmacistDashboard() {
@@ -159,7 +151,6 @@ function PharmacistDashboard() {
 
           {tab === "overview" && <Overview onNavigate={setTab} />}
           {tab === "inventory" && <Inventory />}
-          {tab === "prescriptions" && <Prescriptions />}
           {tab === "orders" && <Orders />}
           {tab === "pharmacy" && <PharmacyDetails />}
         </main>
@@ -232,7 +223,7 @@ function Overview({ onNavigate }: { onNavigate: (t: TabKey) => void }) {
     <div className="space-y-4">
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <Stat label="Today's orders" value="38" hint="12 awaiting packing" Icon={ShoppingBag} />
-        <Stat label="Pending prescriptions" value="2" hint="Verify within 10 min SLA" Icon={FileText} tone="warn" />
+        <Stat label="Pending approvals" value="2" hint="Approve or reject to release" Icon={Package} tone="warn" />
         <Stat label="Low / out of stock" value="3" hint="Reorder soon" Icon={AlertTriangle} tone="bad" />
         <Stat label="Today's revenue" value="₹42,180" hint="+12% vs yesterday" Icon={IndianRupee} tone="good" />
       </div>
@@ -261,7 +252,17 @@ function Overview({ onNavigate }: { onNavigate: (t: TabKey) => void }) {
                 <span className="ml-auto inline-flex items-center gap-1 text-[11px] text-ink-soft">
                   <Clock className="h-3 w-3 text-brand" /> {o.eta}
                 </span>
-                <StageBadge stage={o.stage} />
+                <span
+                  className={`shrink-0 rounded-full px-2 py-0.5 text-[10.5px] font-medium ${
+                    o.status === "pending"
+                      ? "bg-chart-4/20 text-chart-5"
+                      : o.status === "rejected"
+                        ? "bg-destructive/10 text-destructive"
+                        : "bg-chart-2/15 text-chart-2"
+                  }`}
+                >
+                  {o.status === "pending" ? "Pending approval" : o.status === "rejected" ? "Rejected" : orderStages[o.stage]}
+                </span>
               </li>
             ))}
           </ul>
@@ -424,99 +425,11 @@ function Inventory() {
   );
 }
 
-function Prescriptions() {
-  const [rows, setRows] = React.useState(initialPrescriptions);
-
-  const decide = (id: string, status: "approved" | "rejected") =>
-    setRows((prev) => prev.map((r) => (r.id === id ? { ...r, status } : r)));
-
-  const badge = {
-    pending: { label: "Awaiting review", cls: "bg-chart-4/20 text-chart-5" },
-    approved: { label: "Approved", cls: "bg-chart-2/15 text-chart-2" },
-    rejected: { label: "Rejected", cls: "bg-destructive/10 text-destructive" },
-  };
-
-  return (
-    <SectionCard
-      title="Prescriptions"
-      subtitle={`${rows.filter((r) => r.status === "pending").length} pending verification · approve or reject to release the order`}
-    >
-      <div className="grid gap-3 xl:grid-cols-2">
-        {rows.map((r) => (
-          <article key={r.id} className="rounded-lg border border-border p-3.5">
-            <div className="flex items-start justify-between gap-2">
-              <div className="min-w-0">
-                <h3 className="text-[13px] font-semibold text-ink">{r.id} · {r.patient}</h3>
-                <p className="mt-0.5 text-[11.5px] text-ink-soft">
-                  {r.doctor} · {r.items} items · {r.uploaded}
-                </p>
-              </div>
-              <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10.5px] font-medium ${badge[r.status].cls}`}>
-                {badge[r.status].label}
-              </span>
-            </div>
-
-            <div className="mt-3 flex items-center gap-2.5 rounded-lg bg-page px-3 py-2.5">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-brand-soft">
-                <FileText className="h-4 w-4 text-brand" />
-              </span>
-              <div className="min-w-0">
-                <p className="truncate text-[12px] font-medium text-ink">{r.id.toLowerCase()}-scan.pdf</p>
-                <p className="text-[11px] text-ink-soft">{r.note}</p>
-              </div>
-              <button className="ml-auto shrink-0 rounded-md border border-border px-2.5 py-1.5 text-[11px] font-medium text-brand">
-                View
-              </button>
-            </div>
-
-            {r.status === "pending" ? (
-              <div className="mt-3 flex gap-2">
-                <button
-                  onClick={() => decide(r.id, "approved")}
-                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg gradient-brand px-3 py-2 text-[12px] font-medium text-brand-foreground shadow-pill"
-                >
-                  <CheckCircle2 className="h-3.5 w-3.5" /> Approve
-                </button>
-                <button
-                  onClick={() => decide(r.id, "rejected")}
-                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-destructive/30 px-3 py-2 text-[12px] font-medium text-destructive"
-                >
-                  <XCircle className="h-3.5 w-3.5" /> Reject
-                </button>
-              </div>
-            ) : (
-              <p className="mt-3 inline-flex items-center gap-1.5 text-[11.5px] text-ink-soft">
-                {r.status === "approved" ? (
-                  <CheckCircle2 className="h-3.5 w-3.5 text-chart-2" />
-                ) : (
-                  <X className="h-3.5 w-3.5 text-destructive" />
-                )}
-                Decision recorded — customer notified.
-              </p>
-            )}
-          </article>
-        ))}
-      </div>
-    </SectionCard>
-  );
-}
-
-function StageBadge({ stage }: { stage: number }) {
-  const cls = [
-    "bg-brand-soft text-brand",
-    "bg-chart-4/20 text-chart-5",
-    "bg-chart-3/15 text-chart-3",
-    "bg-chart-2/15 text-chart-2",
-  ][stage];
-  return (
-    <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10.5px] font-medium ${cls}`}>
-      {orderStages[stage]}
-    </span>
-  );
-}
-
 function Orders() {
   const [rows, setRows] = React.useState(initialOrders);
+
+  const decide = (id: string, status: "approved" | "rejected") =>
+    setRows((prev) => prev.map((o) => (o.id === id ? { ...o, status } : o)));
 
   const advance = (id: string) =>
     setRows((prev) =>
@@ -531,8 +444,17 @@ function Orders() {
       ),
     );
 
+  const statusBadge = {
+    pending: { label: "Pending approval", cls: "bg-chart-4/20 text-chart-5" },
+    approved: { label: "Approved", cls: "bg-chart-2/15 text-chart-2" },
+    rejected: { label: "Rejected", cls: "bg-destructive/10 text-destructive" },
+  };
+
   return (
-    <SectionCard title="Order Management" subtitle="Move each order through its fulfilment stages">
+    <SectionCard
+      title="Orders"
+      subtitle={`${rows.filter((o) => o.status === "pending").length} pending approval · approve, reject or update order status`}
+    >
       <div className="space-y-3">
         {rows.map((o) => (
           <article key={o.id} className="rounded-lg border border-border p-3.5">
@@ -548,50 +470,82 @@ function Orders() {
               </div>
               <div className="ml-auto flex items-center gap-3">
                 <span className="text-[13px] font-semibold text-ink">₹{o.amount}</span>
-                <StageBadge stage={o.stage} />
+                <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10.5px] font-medium ${statusBadge[o.status].cls}`}>
+                  {statusBadge[o.status].label}
+                </span>
               </div>
             </div>
 
-            <ol className="mt-3 grid grid-cols-4 gap-1.5">
-              {orderStages.map((s, i) => (
-                <li key={s} className="min-w-0">
-                  <span
-                    className={`block h-1.5 rounded-full ${i <= o.stage ? "bg-brand" : "bg-border"}`}
-                  />
-                  <span
-                    className={`mt-1.5 block truncate text-[10.5px] ${
-                      i <= o.stage ? "text-ink" : "text-ink-soft"
-                    }`}
+            {o.status === "pending" ? (
+              <div className="mt-3 grid gap-3 sm:grid-cols-[1fr_auto] sm:items-center">
+                <p className="text-[11.5px] text-ink-soft">
+                  Review the order before accepting it for fulfilment.
+                </p>
+                <div className="flex gap-2">
+                  <button
+                    onClick={() => decide(o.id, "approved")}
+                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg gradient-brand px-3 py-2 text-[12px] font-medium text-brand-foreground shadow-pill sm:flex-initial"
                   >
-                    {s}
-                  </span>
-                </li>
-              ))}
-            </ol>
+                    <CheckCircle2 className="h-3.5 w-3.5" /> Approve
+                  </button>
+                  <button
+                    onClick={() => decide(o.id, "rejected")}
+                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-destructive/30 px-3 py-2 text-[12px] font-medium text-destructive sm:flex-initial"
+                  >
+                    <XCircle className="h-3.5 w-3.5" /> Reject
+                  </button>
+                </div>
+              </div>
+            ) : o.status === "rejected" ? (
+              <p className="mt-3 inline-flex items-center gap-1.5 text-[11.5px] text-ink-soft">
+                <X className="h-3.5 w-3.5 text-destructive" />
+                Order rejected — customer has been notified.
+              </p>
+            ) : (
+              <>
+                <ol className="mt-3 grid grid-cols-4 gap-1.5">
+                  {orderStages.map((s, i) => (
+                    <li key={s} className="min-w-0">
+                      <span
+                        className={`block h-1.5 rounded-full ${i <= o.stage ? "bg-brand" : "bg-border"}`}
+                      />
+                      <span
+                        className={`mt-1.5 block truncate text-[10.5px] ${
+                          i <= o.stage ? "text-ink" : "text-ink-soft"
+                        }`}
+                      >
+                        {s}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
 
-            <div className="mt-3 flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1 text-[11.5px] text-ink-soft">
-                <Clock className="h-3.5 w-3.5 text-brand" /> ETA {o.eta}
-              </span>
-              <button className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-[11.5px] font-medium text-ink-soft">
-                <Phone className="h-3.5 w-3.5" /> Call customer
-              </button>
-              <button
-                disabled={o.stage === orderStages.length - 1}
-                onClick={() => advance(o.id)}
-                className="ml-auto rounded-lg gradient-brand px-3.5 py-2 text-[12px] font-medium text-brand-foreground shadow-pill disabled:opacity-50"
-              >
-                {o.stage === orderStages.length - 1
-                  ? "Completed"
-                  : `Mark as ${orderStages[o.stage + 1]}`}
-              </button>
-            </div>
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1 text-[11.5px] text-ink-soft">
+                    <Clock className="h-3.5 w-3.5 text-brand" /> ETA {o.eta}
+                  </span>
+                  <button className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-[11.5px] font-medium text-ink-soft">
+                    <Phone className="h-3.5 w-3.5" /> Call customer
+                  </button>
+                  <button
+                    disabled={o.stage === orderStages.length - 1}
+                    onClick={() => advance(o.id)}
+                    className="ml-auto rounded-lg gradient-brand px-3.5 py-2 text-[12px] font-medium text-brand-foreground shadow-pill disabled:opacity-50"
+                  >
+                    {o.stage === orderStages.length - 1
+                      ? "Completed"
+                      : `Mark as ${orderStages[o.stage + 1]}`}
+                  </button>
+                </div>
+              </>
+            )}
           </article>
         ))}
       </div>
     </SectionCard>
   );
 }
+
 
 function Field({
   label,
