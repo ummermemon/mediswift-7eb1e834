@@ -416,75 +416,119 @@ function Inventory() {
   );
 }
 
-function Prescriptions() {
-  const [rows, setRows] = React.useState(initialPrescriptions);
+function Orders() {
+  const [rows, setRows] = React.useState(initialOrders);
 
   const decide = (id: string, status: "approved" | "rejected") =>
-    setRows((prev) => prev.map((r) => (r.id === id ? { ...r, status } : r)));
+    setRows((prev) => prev.map((o) => (o.id === id ? { ...o, status } : o)));
 
-  const badge = {
-    pending: { label: "Awaiting review", cls: "bg-chart-4/20 text-chart-5" },
+  const advance = (id: string) =>
+    setRows((prev) =>
+      prev.map((o) =>
+        o.id === id
+          ? {
+              ...o,
+              stage: Math.min(orderStages.length - 1, o.stage + 1),
+              eta: o.stage + 1 === orderStages.length - 1 ? "Delivered" : o.eta,
+            }
+          : o,
+      ),
+    );
+
+  const statusBadge = {
+    pending: { label: "Pending approval", cls: "bg-chart-4/20 text-chart-5" },
     approved: { label: "Approved", cls: "bg-chart-2/15 text-chart-2" },
     rejected: { label: "Rejected", cls: "bg-destructive/10 text-destructive" },
   };
 
   return (
     <SectionCard
-      title="Prescriptions"
-      subtitle={`${rows.filter((r) => r.status === "pending").length} pending verification · approve or reject to release the order`}
+      title="Orders"
+      subtitle={`${rows.filter((o) => o.status === "pending").length} pending approval · approve, reject or update order status`}
     >
-      <div className="grid gap-3 xl:grid-cols-2">
-        {rows.map((r) => (
-          <article key={r.id} className="rounded-lg border border-border p-3.5">
-            <div className="flex items-start justify-between gap-2">
+      <div className="space-y-3">
+        {rows.map((o) => (
+          <article key={o.id} className="rounded-lg border border-border p-3.5">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+              <span className="grid h-9 w-9 place-items-center rounded-md bg-brand-soft">
+                <Package className="h-4 w-4 text-brand" />
+              </span>
               <div className="min-w-0">
-                <h3 className="text-[13px] font-semibold text-ink">{r.id} · {r.patient}</h3>
-                <p className="mt-0.5 text-[11.5px] text-ink-soft">
-                  {r.doctor} · {r.items} items · {r.uploaded}
+                <h3 className="text-[13px] font-semibold text-ink">{o.id}</h3>
+                <p className="text-[11.5px] text-ink-soft">
+                  {o.customer} · {o.area} · {o.items} items
                 </p>
               </div>
-              <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10.5px] font-medium ${badge[r.status].cls}`}>
-                {badge[r.status].label}
-              </span>
+              <div className="ml-auto flex items-center gap-3">
+                <span className="text-[13px] font-semibold text-ink">₹{o.amount}</span>
+                <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10.5px] font-medium ${statusBadge[o.status].cls}`}>
+                  {statusBadge[o.status].label}
+                </span>
+              </div>
             </div>
 
-            <div className="mt-3 flex items-center gap-2.5 rounded-lg bg-page px-3 py-2.5">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-brand-soft">
-                <FileText className="h-4 w-4 text-brand" />
-              </span>
-              <div className="min-w-0">
-                <p className="truncate text-[12px] font-medium text-ink">{r.id.toLowerCase()}-scan.pdf</p>
-                <p className="text-[11px] text-ink-soft">{r.note}</p>
+            {o.status === "pending" ? (
+              <div className="mt-3 grid gap-3 sm:grid-cols-[1fr_auto] sm:items-center">
+                <p className="text-[11.5px] text-ink-soft">
+                  Review the order before accepting it for fulfilment.
+                </p>
+                <div className="flex gap-2">
+                  <button
+                    onClick={() => decide(o.id, "approved")}
+                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg gradient-brand px-3 py-2 text-[12px] font-medium text-brand-foreground shadow-pill sm:flex-initial"
+                  >
+                    <CheckCircle2 className="h-3.5 w-3.5" /> Approve
+                  </button>
+                  <button
+                    onClick={() => decide(o.id, "rejected")}
+                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-destructive/30 px-3 py-2 text-[12px] font-medium text-destructive sm:flex-initial"
+                  >
+                    <XCircle className="h-3.5 w-3.5" /> Reject
+                  </button>
+                </div>
               </div>
-              <button className="ml-auto shrink-0 rounded-md border border-border px-2.5 py-1.5 text-[11px] font-medium text-brand">
-                View
-              </button>
-            </div>
-
-            {r.status === "pending" ? (
-              <div className="mt-3 flex gap-2">
-                <button
-                  onClick={() => decide(r.id, "approved")}
-                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg gradient-brand px-3 py-2 text-[12px] font-medium text-brand-foreground shadow-pill"
-                >
-                  <CheckCircle2 className="h-3.5 w-3.5" /> Approve
-                </button>
-                <button
-                  onClick={() => decide(r.id, "rejected")}
-                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-destructive/30 px-3 py-2 text-[12px] font-medium text-destructive"
-                >
-                  <XCircle className="h-3.5 w-3.5" /> Reject
-                </button>
-              </div>
-            ) : (
+            ) : o.status === "rejected" ? (
               <p className="mt-3 inline-flex items-center gap-1.5 text-[11.5px] text-ink-soft">
-                {r.status === "approved" ? (
-                  <CheckCircle2 className="h-3.5 w-3.5 text-chart-2" />
-                ) : (
-                  <X className="h-3.5 w-3.5 text-destructive" />
-                )}
-                Decision recorded — customer notified.
+                <X className="h-3.5 w-3.5 text-destructive" />
+                Order rejected — customer has been notified.
               </p>
+            ) : (
+              <>
+                <ol className="mt-3 grid grid-cols-4 gap-1.5">
+                  {orderStages.map((s, i) => (
+                    <li key={s} className="min-w-0">
+                      <span
+                        className={`block h-1.5 rounded-full ${i <= o.stage ? "bg-brand" : "bg-border"}`}
+                      />
+                      <span
+                        className={`mt-1.5 block truncate text-[10.5px] ${
+                          i <= o.stage ? "text-ink" : "text-ink-soft"
+                        }`}
+                      >
+                        {s}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1 text-[11.5px] text-ink-soft">
+                    <Clock className="h-3.5 w-3.5 text-brand" /> ETA {o.eta}
+                  </span>
+                  <button className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-[11.5px] font-medium text-ink-soft">
+                    <Phone className="h-3.5 w-3.5" /> Call customer
+                  </button>
+                  <button
+                    disabled={o.stage === orderStages.length - 1}
+                    onClick={() => advance(o.id)}
+                    className="ml-auto rounded-lg gradient-brand px-3.5 py-2 text-[12px] font-medium text-brand-foreground shadow-pill disabled:opacity-50"
+                  >
+                    {o.stage === orderStages.length - 1
+                      ? "Completed"
+                      : `Mark as ${orderStages[o.stage + 1]}`}
+                  </button>
+                </div>
+              </>
             )}
           </article>
         ))}
