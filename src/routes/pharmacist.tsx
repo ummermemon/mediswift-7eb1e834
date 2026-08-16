@@ -44,12 +44,11 @@ export const Route = createFileRoute("/pharmacist")({
   }),
 });
 
-type TabKey = "overview" | "inventory" | "prescriptions" | "orders" | "pharmacy";
+type TabKey = "overview" | "inventory" | "orders" | "pharmacy";
 
 const tabs: { key: TabKey; label: string; Icon: typeof Boxes }[] = [
   { key: "overview", label: "Overview", Icon: LayoutDashboard },
   { key: "inventory", label: "Medicine Inventory", Icon: Boxes },
-  { key: "prescriptions", label: "Prescriptions", Icon: FileText },
   { key: "orders", label: "Orders", Icon: ShoppingBag },
   { key: "pharmacy", label: "Pharmacy Details", Icon: Building2 },
 ];
