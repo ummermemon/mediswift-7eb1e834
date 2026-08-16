@@ -10,7 +10,6 @@ import {
   Building2,
   CheckCircle2,
   Clock,
-  FileText,
   IndianRupee,
   LayoutDashboard,
   Package,
