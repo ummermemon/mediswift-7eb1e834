@@ -224,7 +224,7 @@ function Overview({ onNavigate }: { onNavigate: (t: TabKey) => void }) {
     <div className="space-y-4">
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <Stat label="Today's orders" value="38" hint="12 awaiting packing" Icon={ShoppingBag} />
-        <Stat label="Pending prescriptions" value="2" hint="Verify within 10 min SLA" Icon={FileText} tone="warn" />
+        <Stat label="Pending approvals" value="2" hint="Approve or reject to release" Icon={Package} tone="warn" />
         <Stat label="Low / out of stock" value="3" hint="Reorder soon" Icon={AlertTriangle} tone="bad" />
         <Stat label="Today's revenue" value="₹42,180" hint="+12% vs yesterday" Icon={IndianRupee} tone="good" />
       </div>
@@ -253,7 +253,17 @@ function Overview({ onNavigate }: { onNavigate: (t: TabKey) => void }) {
                 <span className="ml-auto inline-flex items-center gap-1 text-[11px] text-ink-soft">
                   <Clock className="h-3 w-3 text-brand" /> {o.eta}
                 </span>
-                <StageBadge stage={o.stage} />
+                <span
+                  className={`shrink-0 rounded-full px-2 py-0.5 text-[10.5px] font-medium ${
+                    o.status === "pending"
+                      ? "bg-chart-4/20 text-chart-5"
+                      : o.status === "rejected"
+                        ? "bg-destructive/10 text-destructive"
+                        : "bg-chart-2/15 text-chart-2"
+                  }`}
+                >
+                  {o.status === "pending" ? "Pending approval" : o.status === "rejected" ? "Rejected" : orderStages[o.stage]}
+                </span>
               </li>
             ))}
           </ul>
