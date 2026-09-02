@@ -1,5 +1,5 @@
 import * as React from "react";
-import { FileText, ShieldCheck, Upload, X } from "lucide-react";
+import { FileText, ShieldCheck, Stethoscope, Upload, X } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -7,6 +7,28 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+
+const specializations = [
+  "General Physician",
+  "Cardiologist",
+  "Dermatologist",
+  "Diabetologist",
+  "Gastroenterologist",
+  "Neurologist",
+  "Orthopedist",
+  "Pediatrician",
+  "Psychiatrist",
+  "Pulmonologist",
+  "Urologist",
+  "Other",
+];
 
 export function PrescriptionModal({
   open,
@@ -17,6 +39,7 @@ export function PrescriptionModal({
 }) {
   const inputRef = React.useRef<HTMLInputElement>(null);
   const [files, setFiles] = React.useState<File[]>([]);
+  const [specialization, setSpecialization] = React.useState("");
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -29,6 +52,29 @@ export function PrescriptionModal({
             Our pharmacist will verify it and call you back within 10 minutes.
           </DialogDescription>
         </DialogHeader>
+
+        <div className="space-y-1.5">
+          <label className="flex items-center gap-1.5 text-[12px] font-medium text-ink">
+            <Stethoscope className="h-3.5 w-3.5 text-brand" />
+            Doctor specialization
+          </label>
+          <Select value={specialization} onValueChange={setSpecialization}>
+            <SelectTrigger className="h-10 w-full rounded-lg border-border bg-page text-[12px] text-ink focus:ring-brand">
+              <SelectValue placeholder="Select specialization" />
+            </SelectTrigger>
+            <SelectContent className="bg-card">
+              {specializations.map((spec) => (
+                <SelectItem
+                  key={spec}
+                  value={spec}
+                  className="text-[12px] text-ink"
+                >
+                  {spec}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
 
         <button
           type="button"
@@ -77,9 +123,10 @@ export function PrescriptionModal({
         </p>
 
         <button
-          disabled={files.length === 0}
+          disabled={files.length === 0 || !specialization}
           onClick={() => {
             setFiles([]);
+            setSpecialization("");
             onOpenChange(false);
           }}
           className="w-full rounded-lg gradient-brand px-4 py-2.5 text-[13px] font-medium text-brand-foreground shadow-pill disabled:opacity-50"
