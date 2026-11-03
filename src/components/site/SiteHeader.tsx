@@ -1,58 +1,37 @@
+import * as React from "react";
 import logo from "@/assets/logo-horizontal.png.asset.json";
 import { useCart } from "@/components/site/CartProvider";
+import { useCategoriesDrawer } from "@/components/site/CategoriesDrawer";
+import { AuthModal } from "@/components/site/AuthModal";
+import { Link } from "@tanstack/react-router";
+import { categories } from "@/data/catalog";
 import {
   Gift,
   Stethoscope as ConsultIcon,
   Menu,
   Package,
-  Pill,
   MapPin,
   ShoppingCart,
-  Stethoscope,
-  SprayCan,
-  Baby,
-  CupSoda,
-  Heart,
-  Leaf,
-  Accessibility,
-  Search,
   User,
 } from "lucide-react";
 
-
-
-const navCategories = [
-  { label: "Medicines", Icon: Pill },
-  { label: "Healthcare Devices", Icon: Stethoscope },
-  { label: "Personal Care", Icon: SprayCan },
-  { label: "Baby Care", Icon: Baby },
-  { label: "Health Drinks", Icon: CupSoda },
-  { label: "Wellness", Icon: Heart },
-  { label: "Ayurveda", Icon: Leaf },
-  { label: "Elderly Care", Icon: Accessibility },
-];
-
-function Logo() {
-  return (
-    <a href="/" className="flex shrink-0 items-center">
-      <img
-        src={logo.url}
-        alt="MediSwift — Where Healthcare Meets Technology"
-        className="h-14 w-auto max-w-[260px] object-contain sm:h-16 lg:h-20"
-        width={320}
-        height={120}
-      />
-    </a>
-  );
-}
-
-
 export function SiteHeader() {
   const { count, setOpen } = useCart();
+  const { setOpen: setDrawerOpen } = useCategoriesDrawer();
+  const [authOpen, setAuthOpen] = React.useState(false);
+
   return (
     <header className="bg-card">
       <div className="mx-auto flex max-w-[1536px] flex-wrap items-center gap-3 px-4 py-2.5 lg:flex-nowrap lg:gap-5 lg:px-8 lg:py-3">
-        <Logo />
+        <Link to="/" className="flex shrink-0 items-center">
+          <img
+            src={logo.url}
+            alt="MediSwift — Where Healthcare Meets Technology"
+            className="h-14 w-auto max-w-[260px] object-contain sm:h-16 lg:h-20"
+            width={320}
+            height={120}
+          />
+        </Link>
 
         {/* Delivery / pincode */}
         <div className="order-3 flex w-full min-w-0 flex-wrap items-center gap-2 rounded-lg border border-border bg-card px-2.5 py-2 shadow-soft sm:gap-4 lg:order-none lg:w-auto lg:flex-1 lg:max-w-[420px]">
@@ -80,7 +59,6 @@ export function SiteHeader() {
           </div>
         </div>
 
-
         {/* Utility links */}
         <nav className="ml-auto flex items-center gap-4 text-[12px] font-medium text-ink lg:gap-6">
           <a className="hidden items-center gap-1.5 hover:text-brand sm:flex" href="#">
@@ -92,9 +70,12 @@ export function SiteHeader() {
           <a className="hidden items-center gap-1.5 hover:text-brand md:flex" href="#">
             <ConsultIcon className="h-4 w-4 text-ink-soft" /> Consult with Doctor
           </a>
-          <a className="flex items-center gap-1.5 hover:text-brand" href="#">
+          <button
+            onClick={() => setAuthOpen(true)}
+            className="flex items-center gap-1.5 hover:text-brand"
+          >
             <User className="h-4 w-4 text-ink-soft" /> Login / Sign up
-          </a>
+          </button>
           <button
             aria-label="Open cart"
             onClick={() => setOpen(true)}
@@ -111,26 +92,32 @@ export function SiteHeader() {
       {/* Category bar */}
       <div className="mx-auto max-w-[1536px] px-4 pb-3 lg:px-8">
         <div className="flex items-stretch gap-2">
-          <button className="flex shrink-0 items-center gap-2 rounded-lg gradient-brand px-4 py-3 text-[13px] font-medium text-brand-foreground shadow-pill">
+          <button
+            onClick={() => setDrawerOpen(true)}
+            className="flex shrink-0 items-center gap-2 rounded-lg gradient-brand px-4 py-3 text-[13px] font-medium text-brand-foreground shadow-pill"
+          >
             <Menu className="h-4 w-4" />
             All Categories
           </button>
           <div className="flex min-w-0 flex-1 items-center rounded-lg bg-card shadow-soft">
             <div className="flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto px-2 py-2 lg:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              {navCategories.map(({ label, Icon }) => (
-                <a
-                  key={label}
-                  href="#"
+              {categories.map(({ slug, name, Icon }) => (
+                <Link
+                  key={slug}
+                  to="/category/$slug"
+                  params={{ slug }}
                   className="flex shrink-0 items-center gap-1 rounded-md px-2 py-1.5 text-[12px] font-medium text-ink transition-colors hover:bg-brand-soft hover:text-brand lg:min-w-0 lg:shrink"
                 >
                   <Icon className="h-4 w-4 text-brand" />
-                  <span className="truncate">{label}</span>
-                </a>
+                  <span className="truncate">{name}</span>
+                </Link>
               ))}
             </div>
           </div>
         </div>
       </div>
+
+      <AuthModal open={authOpen} onOpenChange={setAuthOpen} />
     </header>
   );
 }
