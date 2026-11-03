@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { SiteLayout } from "@/components/site/SiteLayout";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SearchSection } from "@/components/site/SearchSection";
 import { Hero } from "@/components/site/Hero";
@@ -6,7 +7,6 @@ import { CategoryCircles, UspBar, ShopByCategory } from "@/components/site/Secti
 import { ActivePharmacies } from "@/components/site/Pharmacies";
 import { ProductsSection } from "@/components/site/Products";
 import { SiteFooter } from "@/components/site/SiteFooter";
-import { CartProvider } from "@/components/site/CartProvider";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -29,20 +29,15 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <CartProvider>
-    <div className="min-h-screen bg-page">
+    <SiteLayout>
       <SiteHeader />
-      <main className="pt-1">
-        <SearchSection />
-        <Hero />
-        <CategoryCircles />
-        <ActivePharmacies />
-        <UspBar />
-        <ShopByCategory />
-        <ProductsSection />
-      </main>
-      <SiteFooter />
-    </div>
-    </CartProvider>
+      <SearchSection />
+      <Hero />
+      <CategoryCircles />
+      <ActivePharmacies />
+      <UspBar />
+      <ShopByCategory />
+      <ProductsSection />
+    </SiteLayout>
   );
 }
