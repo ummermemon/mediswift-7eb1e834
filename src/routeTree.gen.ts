@@ -11,7 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PharmacistRouteImport } from './routes/pharmacist'
+import { Route as SearchRouteImport } from './routes/search'
 import { Route as CategorySlugRouteImport } from './routes/category.$slug'
+import { Route as PharmacySlugRouteImport } from './routes/pharmacy.$slug'
+import { Route as ProductSlugRouteImport } from './routes/product.$slug'
 import { Route as SubcategorySlugRouteImport } from './routes/subcategory.$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -24,9 +27,24 @@ const PharmacistRoute = PharmacistRouteImport.update({
   path: '/pharmacist',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CategorySlugRoute = CategorySlugRouteImport.update({
   id: '/category/$slug',
   path: '/category/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PharmacySlugRoute = PharmacySlugRouteImport.update({
+  id: '/pharmacy/$slug',
+  path: '/pharmacy/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductSlugRoute = ProductSlugRouteImport.update({
+  id: '/product/$slug',
+  path: '/product/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SubcategorySlugRoute = SubcategorySlugRouteImport.update({
@@ -38,35 +56,68 @@ const SubcategorySlugRoute = SubcategorySlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/pharmacist': typeof PharmacistRoute
+  '/search': typeof SearchRoute
   '/category/$slug': typeof CategorySlugRoute
+  '/pharmacy/$slug': typeof PharmacySlugRoute
+  '/product/$slug': typeof ProductSlugRoute
   '/subcategory/$slug': typeof SubcategorySlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/pharmacist': typeof PharmacistRoute
+  '/search': typeof SearchRoute
   '/category/$slug': typeof CategorySlugRoute
+  '/pharmacy/$slug': typeof PharmacySlugRoute
+  '/product/$slug': typeof ProductSlugRoute
   '/subcategory/$slug': typeof SubcategorySlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/pharmacist': typeof PharmacistRoute
+  '/search': typeof SearchRoute
   '/category/$slug': typeof CategorySlugRoute
+  '/pharmacy/$slug': typeof PharmacySlugRoute
+  '/product/$slug': typeof ProductSlugRoute
   '/subcategory/$slug': typeof SubcategorySlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/pharmacist' | '/category/$slug' | '/subcategory/$slug'
+  fullPaths:
+    | '/'
+    | '/pharmacist'
+    | '/search'
+    | '/category/$slug'
+    | '/pharmacy/$slug'
+    | '/product/$slug'
+    | '/subcategory/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/pharmacist' | '/category/$slug' | '/subcategory/$slug'
+  to:
+    | '/'
+    | '/pharmacist'
+    | '/search'
+    | '/category/$slug'
+    | '/pharmacy/$slug'
+    | '/product/$slug'
+    | '/subcategory/$slug'
   id:
-    '__root__' | '/' | '/pharmacist' | '/category/$slug' | '/subcategory/$slug'
+    | '__root__'
+    | '/'
+    | '/pharmacist'
+    | '/search'
+    | '/category/$slug'
+    | '/pharmacy/$slug'
+    | '/product/$slug'
+    | '/subcategory/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   PharmacistRoute: typeof PharmacistRoute
+  SearchRoute: typeof SearchRoute
   CategorySlugRoute: typeof CategorySlugRoute
+  PharmacySlugRoute: typeof PharmacySlugRoute
+  ProductSlugRoute: typeof ProductSlugRoute
   SubcategorySlugRoute: typeof SubcategorySlugRoute
 }
 
@@ -86,11 +137,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PharmacistRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/category/$slug': {
       id: '/category/$slug'
       path: '/category/$slug'
       fullPath: '/category/$slug'
       preLoaderRoute: typeof CategorySlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pharmacy/$slug': {
+      id: '/pharmacy/$slug'
+      path: '/pharmacy/$slug'
+      fullPath: '/pharmacy/$slug'
+      preLoaderRoute: typeof PharmacySlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/product/$slug': {
+      id: '/product/$slug'
+      path: '/product/$slug'
+      fullPath: '/product/$slug'
+      preLoaderRoute: typeof ProductSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/subcategory/$slug': {
@@ -106,7 +178,10 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   PharmacistRoute: PharmacistRoute,
+  SearchRoute: SearchRoute,
   CategorySlugRoute: CategorySlugRoute,
+  PharmacySlugRoute: PharmacySlugRoute,
+  ProductSlugRoute: ProductSlugRoute,
   SubcategorySlugRoute: SubcategorySlugRoute,
 }
 export const routeTree = rootRouteImport
