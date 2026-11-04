@@ -1,5 +1,5 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Pill } from "lucide-react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { ProductGrid } from "@/components/site/ProductCard";
 import { getCategory, products } from "@/data/catalog";
@@ -42,6 +42,9 @@ export const Route = createFileRoute("/category/$slug")({
 function CategoryPage() {
   const { category } = Route.useLoaderData();
   const categoryProducts = products.filter((p) => p.category === category.slug);
+  // The icon component is not part of the serialized loader data,
+  // so we re-read it from the catalog on the client.
+  const Icon = getCategory(category.slug)?.Icon ?? Pill;
 
   return (
     <SiteLayout>
@@ -66,7 +69,7 @@ function CategoryPage() {
           />
           <div className="flex items-center gap-4 px-5 py-6 sm:px-8">
             <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-card shadow-soft">
-              <category.Icon className="h-6 w-6 text-brand" />
+              <Icon className="h-6 w-6 text-brand" />
             </span>
             <div className="min-w-0">
               <h1 className="text-[24px] font-semibold tracking-tight text-ink">
