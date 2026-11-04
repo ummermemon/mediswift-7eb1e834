@@ -8,7 +8,10 @@ export const Route = createFileRoute("/category/$slug")({
   loader: ({ params }) => {
     const category = getCategory(params.slug);
     if (!category) throw notFound();
-    return { category };
+    // Strip the icon component: only plain data may cross the
+    // server/client boundary in loader results.
+    const { Icon: _icon, ...categoryData } = category;
+    return { category: categoryData };
   },
   head: ({ loaderData }) => ({
     meta: [
