@@ -59,10 +59,7 @@ function ProductPage() {
             params={{ slug: product.category }}
             className="hover:text-brand"
           >
-            {product.category
-              .split("-")
-              .map((w) => w[0].toUpperCase() + w.slice(1))
-              .join(" ")}
+            {product.category.replaceAll("-", " ")}
           </Link>
           <ChevronRight className="h-3 w-3" />
           <span className="font-medium text-ink">{product.name}</span>
