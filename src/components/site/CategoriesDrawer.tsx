@@ -1,4 +1,5 @@
 import * as React from "react";
+import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ChevronRight, Grid2x2 } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";

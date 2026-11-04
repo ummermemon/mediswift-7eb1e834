@@ -7,7 +7,7 @@ import { bestSellers, categories, searchProducts } from "@/data/catalog";
 
 /** Reads ?q= from the URL, keeping it always a string. */
 const validateSearch = (search: Record<string, unknown>) => ({
-  q: typeof search.q === "string" ? search.q : "",
+  q: typeof search["q"] === "string" ? search["q"] : "",
 });
 
 export const Route = createFileRoute("/search")({
